@@ -14,27 +14,35 @@ export default function TabLayout() {
     tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
     headerShown: false,
     tabBarStyle: {
-      height: 90, // Set the tab height to 60 pixels
+      height: 90,
+      borderTopColor: 'green',
+      borderTopWidth: 1,// Set the tab height to 60 pixels
     },
   }}>
   <Tabs.Screen
-    name="index"
-    options={{
-      title: 'Live Radio',
-      tabBarIcon: ({ color, focused }) => (
-        <TabBarIcon name={focused ? 'radio' : 'radio-outline'} color={color} />
-      ),
-    }}
-  />
-  <Tabs.Screen
-    name="explore"
-    options={{
-      title: 'Live TV',
-      tabBarIcon: ({ color, focused }) => (
-        <TabBarIcon name={focused ? 'tv' : 'tv-outline'} color={color} />
-      ),
-    }}
-  />
+  name="index"
+  options={{
+    title: 'Live Radio',
+    tabBarIcon: ({ focused }) => (
+      <TabBarIcon 
+        name={focused ? 'radio' : 'radio-outline'} 
+        color={focused ? 'green' : 'gray'} 
+      />
+    ),
+  }}
+/>
+<Tabs.Screen
+  name="explore"
+  options={{
+    title: 'Live TV',
+    tabBarIcon: ({ focused }) => (
+      <TabBarIcon 
+        name={focused ? 'tv' : 'tv'} 
+        color={focused ? 'green' : 'green'} 
+      />
+    ),
+  }}
+/>
 </Tabs>
   );
 }

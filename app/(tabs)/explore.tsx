@@ -1,17 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { View, Dimensions } from 'react-native';
-import { Video } from 'expo-av';
+import { Video, ResizeMode } from 'expo-av';
 import * as ScreenOrientation from 'expo-screen-orientation';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 
 const TabTwoScreen = () => {
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
+  const [video, setVideo] = useState<Video | null>(null); // Add type annotation here
+  const navigation = useNavigation();
 
   useEffect(() => {
     async function unlockOrientation() {
       try {
-        await ScreenOrientation.unlockAsync(ScreenOrientation.OrientationLock.LANDSCAPE);
+        await ScreenOrientation.unlockAsync();
       } catch (error) {
         console.error(error);
       }
@@ -19,11 +21,36 @@ const TabTwoScreen = () => {
     unlockOrientation();
   }, []);
 
+  useFocusEffect(
+    React.useCallback(() => {
+      const onScreenFocus = async () => {
+        if (video) {
+          await video.playAsync();
+        }
+      };
+
+      const onScreenBlur = async () => {
+        if (video) {
+          await video.pauseAsync();
+        }
+      };
+
+      navigation.addListener('focus', onScreenFocus);
+      navigation.addListener('blur', onScreenBlur);
+
+      return () => {
+        navigation.removeListener('focus', onScreenFocus);
+        navigation.removeListener('blur', onScreenBlur);
+      };
+    }, [navigation, video])
+  );
+
   return (
     <View style={{ flex: 1 }}>
       <Video
-        source={{ uri: 'https://tv.startradio.in/IR/index.m3u8' }}
-        resizeMode="contain"
+        ref={(ref) => setVideo(ref)}
+        source={{ uri: 'https://tv.indiradio.ca/indiradio/index.m3u8' }}
+        resizeMode={ResizeMode.CONTAIN}
         style={{ flex: 1, width: '100%', height: '100%' }}
         useNativeControls={true}
         isLooping={true}
