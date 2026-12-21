@@ -5,7 +5,7 @@ import { TestIds } from 'react-native-google-mobile-ads';
 // Paste your real IDs here. While a value is empty, Google's TEST banner is
 // used so ads always render (test ads earn no revenue).
 const productionBannerIds = {
-  android: '',
+  android: 'ca-app-pub-9464387602628929/5765280579', // "Indi Radio" banner
   ios: '',
 };
 
