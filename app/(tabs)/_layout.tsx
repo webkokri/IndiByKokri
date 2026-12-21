@@ -2,47 +2,40 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 
 import { TabBarIcon } from '@/components/navigation/TabBarIcon';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { Theme } from '@/constants/Theme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
-  screenOptions={{
-    tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-    headerShown: false,
-    tabBarStyle: {
-      height: 90,
-      borderTopColor: 'green',
-      borderTopWidth: 1,// Set the tab height to 60 pixels
-    },
-  }}>
-  <Tabs.Screen
-  name="index"
-  options={{
-    title: 'Live Radio',
-    tabBarIcon: ({ focused }) => (
-      <TabBarIcon 
-        name={focused ? 'radio' : 'radio-outline'} 
-        color={focused ? 'green' : 'gray'} 
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: Theme.accent,
+        tabBarInactiveTintColor: Theme.textMuted,
+        tabBarLabelStyle: { fontSize: 12, fontWeight: '700' },
+        tabBarStyle: {
+          backgroundColor: Theme.bg,
+          borderTopColor: Theme.cardBorder,
+          borderTopWidth: 1,
+        },
+      }}>
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Live Radio',
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon name={focused ? 'radio' : 'radio-outline'} color={focused ? Theme.accent : Theme.textMuted} />
+          ),
+        }}
       />
-    ),
-  }}
-/>
-<Tabs.Screen
-  name="explore"
-  options={{
-    title: 'Live TV',
-    tabBarIcon: ({ focused }) => (
-      <TabBarIcon 
-        name={focused ? 'tv' : 'tv'} 
-        color={focused ? 'green' : 'green'} 
+      <Tabs.Screen
+        name="explore"
+        options={{
+          title: 'Live TV',
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon name={focused ? 'tv' : 'tv-outline'} color={focused ? Theme.accent : Theme.textMuted} />
+          ),
+        }}
       />
-    ),
-  }}
-/>
-</Tabs>
+    </Tabs>
   );
 }

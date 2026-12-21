@@ -6,7 +6,6 @@
       "dom"
     ],
     "jsx": "react-jsx",
-    "baseUrl": ".",
     "paths": {
       "@/*": [
         "./*"
@@ -16,7 +15,8 @@
     "types": [
       "react",
       "react-native",
-      "node"
+      "node",
+      "jest"
     ],
     "strict": true,
     "noImplicitAny": true,
