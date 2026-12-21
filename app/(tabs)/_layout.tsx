@@ -2,19 +2,21 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 
 import { TabBarIcon } from '@/components/navigation/TabBarIcon';
-import { Theme } from '@/constants/Theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export default function TabLayout() {
+  const t = useTheme();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: Theme.accent,
-        tabBarInactiveTintColor: Theme.textMuted,
+        tabBarActiveTintColor: t.accent,
+        tabBarInactiveTintColor: t.textMuted,
         tabBarLabelStyle: { fontSize: 12, fontWeight: '700' },
         tabBarStyle: {
-          backgroundColor: Theme.bg,
-          borderTopColor: Theme.cardBorder,
+          backgroundColor: t.bg,
+          borderTopColor: t.cardBorder,
           borderTopWidth: 1,
         },
       }}>
@@ -23,7 +25,10 @@ export default function TabLayout() {
         options={{
           title: 'Live Radio',
           tabBarIcon: ({ focused }) => (
-            <TabBarIcon name={focused ? 'radio' : 'radio-outline'} color={focused ? Theme.accent : Theme.textMuted} />
+            <TabBarIcon
+              name={focused ? 'radio' : 'radio-outline'}
+              color={focused ? t.accent : t.textMuted}
+            />
           ),
         }}
       />
@@ -32,7 +37,10 @@ export default function TabLayout() {
         options={{
           title: 'Live TV',
           tabBarIcon: ({ focused }) => (
-            <TabBarIcon name={focused ? 'tv' : 'tv-outline'} color={focused ? Theme.accent : Theme.textMuted} />
+            <TabBarIcon
+              name={focused ? 'tv' : 'tv-outline'}
+              color={focused ? t.accent : t.textMuted}
+            />
           ),
         }}
       />

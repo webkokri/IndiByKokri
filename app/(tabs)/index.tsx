@@ -4,32 +4,34 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionGrid } from '@/components/ActionGrid';
 import { AdBanner } from '@/components/AdBanner';
-import { BannerCarousel } from '@/components/BannerCarousel';
 import { RadioPlayer } from '@/components/RadioPlayer';
-import { Theme } from '@/constants/Theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export default function RadioScreen() {
   const insets = useSafeAreaInsets();
+  const t = useTheme();
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: t.bg }]}>
       <ScrollView
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + 8 }]}
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + 12 }]}
         showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Image
-            source={require('@/assets/images/indiradio.png')}
-            style={styles.logo}
-            resizeMode="contain"
-          />
+          {/* The logo artwork is white-on-transparent, so it sits on a dark rounded plate in both themes. */}
+          <View style={styles.logoPlate}>
+            <Image
+              source={require('@/assets/images/indiradio.png')}
+              style={styles.logo}
+              resizeMode="contain"
+            />
+          </View>
           <LinearGradient
-            colors={Theme.gradient}
+            colors={t.gradient}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
             style={styles.accentBar}
           />
         </View>
-        <BannerCarousel />
         <RadioPlayer />
         <ActionGrid />
       </ScrollView>
@@ -39,9 +41,15 @@ export default function RadioScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Theme.bg },
-  content: { paddingHorizontal: Theme.gutter, paddingBottom: 24, gap: 20 },
-  header: { alignItems: 'center', gap: 10 },
-  logo: { width: 200, height: 72 },
+  screen: { flex: 1 },
+  content: { paddingHorizontal: 16, paddingBottom: 24, gap: 20 },
+  header: { alignItems: 'center', gap: 12 },
+  logoPlate: {
+    backgroundColor: '#000',
+    borderRadius: 20,
+    paddingHorizontal: 24,
+    paddingVertical: 10,
+  },
+  logo: { width: 180, height: 64 },
   accentBar: { width: 64, height: 4, borderRadius: 2 },
 });

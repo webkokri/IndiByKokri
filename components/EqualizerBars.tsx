@@ -11,7 +11,6 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { Theme } from '@/constants/Theme';
 
 const BARS = [0.5, 0.9, 0.65, 1, 0.55, 0.8, 0.45];
 
@@ -53,5 +52,5 @@ export function EqualizerBars({ active }: { active: boolean }) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 44 },
-  bar: { width: 6, height: 44, borderRadius: 3, backgroundColor: Theme.accent },
+  bar: { width: 6, height: 44, borderRadius: 3, backgroundColor: '#FF8A00' },
 });

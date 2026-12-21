@@ -1,20 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import mobileAds, {
-  AdsConsent,
-  BannerAd,
-  BannerAdSize,
-  TestIds,
-} from 'react-native-google-mobile-ads';
+import mobileAds, { AdsConsent, BannerAd, BannerAdSize } from 'react-native-google-mobile-ads';
 
 import { BANNER_AD_UNIT_ID } from '@/constants/Ads';
-
-const unitId = __DEV__ ? TestIds.ADAPTIVE_BANNER : BANNER_AD_UNIT_ID;
 
 let adsReady: Promise<boolean> | null = null;
 
 // Collects user consent (GDPR / iOS tracking, as configured in AdMob)
-// before starting the Google Mobile Ads SDK.
+// before starting the Google Mobile Ads SDK. Runs once per app launch.
 function initializeAds() {
   adsReady ??= (async () => {
     try {
@@ -22,9 +15,11 @@ function initializeAds() {
     } catch (error) {
       console.warn('Ad consent error:', error);
     }
-    const { canRequestAds } = await AdsConsent.getConsentInfo();
-    if (!canRequestAds) {
-      return false;
+    try {
+      const { canRequestAds } = await AdsConsent.getConsentInfo();
+      if (!canRequestAds) return false;
+    } catch (error) {
+      console.warn('Ad consent info error:', error);
     }
     await mobileAds().initialize();
     return true;
@@ -40,9 +35,11 @@ export function AdBanner() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (unitId) {
-      initializeAds().then(setReady);
-    }
+    let alive = true;
+    initializeAds().then((ok) => alive && setReady(ok));
+    return () => {
+      alive = false;
+    };
   }, []);
 
   if (!ready) {
@@ -51,7 +48,11 @@ export function AdBanner() {
 
   return (
     <View style={{ alignItems: 'center' }}>
-      <BannerAd unitId={unitId} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} />
+      <BannerAd
+        unitId={BANNER_AD_UNIT_ID}
+        size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
+        onAdFailedToLoad={(e) => console.warn('Ad failed to load:', e?.message)}
+      />
     </View>
   );
 }
