@@ -14,7 +14,7 @@ import Animated, {
 
 const BARS = [0.5, 0.9, 0.65, 1, 0.55, 0.8, 0.45];
 
-function Bar({ peak, index, active }: { peak: number; index: number; active: boolean }) {
+function Bar({ peak, index, active, height }: { peak: number; index: number; active: boolean; height: number }) {
   const scale = useSharedValue(0.15);
 
   useEffect(() => {
@@ -37,20 +37,20 @@ function Bar({ peak, index, active }: { peak: number; index: number; active: boo
 
   const style = useAnimatedStyle(() => ({ transform: [{ scaleY: scale.value }] }));
 
-  return <Animated.View style={[styles.bar, style]} />;
+  return <Animated.View style={[styles.bar, { height }, style]} />;
 }
 
-export function EqualizerBars({ active }: { active: boolean }) {
+export function EqualizerBars({ active, height = 44 }: { active: boolean; height?: number }) {
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, { height }]}>
       {BARS.map((peak, i) => (
-        <Bar key={i} peak={peak} index={i} active={active} />
+        <Bar key={i} peak={peak} index={i} active={active} height={height} />
       ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 44 },
-  bar: { width: 6, height: 44, borderRadius: 3, backgroundColor: '#FF8A00' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  bar: { width: 5, borderRadius: 3, backgroundColor: '#FF8A00' },
 });

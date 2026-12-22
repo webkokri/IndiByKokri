@@ -17,7 +17,7 @@ export default function RadioScreen() {
         contentContainerStyle={[styles.content, { paddingTop: insets.top + 12 }]}
         showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          {/* The logo artwork is white-on-transparent, so it sits on a dark rounded plate in both themes. */}
+          {/* The logo has white text, so it sits on a full-width dark plate in both themes. */}
           <View style={styles.logoPlate}>
             <Image
               source={require('@/assets/images/indiradio.png')}
@@ -43,13 +43,14 @@ export default function RadioScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingHorizontal: 16, paddingBottom: 24, gap: 20 },
-  header: { alignItems: 'center', gap: 12 },
+  header: { alignSelf: 'stretch', alignItems: 'center', gap: 12 },
   logoPlate: {
+    alignSelf: 'stretch',
+    alignItems: 'center',
     backgroundColor: '#000',
-    borderRadius: 20,
-    paddingHorizontal: 24,
-    paddingVertical: 10,
+    borderRadius: 24,
+    paddingVertical: 14,
   },
-  logo: { width: 180, height: 64 },
+  logo: { width: '100%', height: 96 },
   accentBar: { width: 64, height: 4, borderRadius: 2 },
 });
