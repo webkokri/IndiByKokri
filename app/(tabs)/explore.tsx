@@ -13,7 +13,7 @@ import { useTheme } from '@/hooks/useTheme';
 // Shows an error screen instead of closing the app if this tab fails.
 export { ErrorBoundary } from 'expo-router';
 
-const TV_URL = 'https://tv.indiradio.ca/indiradio/index.m3u8';
+const TV_URL = 'https://app.teve.ca/ir/master.m3u8';
 
 export default function LiveTvScreen() {
   const insets = useSafeAreaInsets();

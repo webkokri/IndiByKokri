@@ -17,7 +17,7 @@ const onShare = () =>
 const SOCIAL: Action[] = [
   { label: 'Facebook', icon: require('@/assets/images/facebook.png'), onPress: open('https://www.facebook.com/indiradiocanada/') },
   { label: 'Instagram', icon: require('@/assets/images/instagram.png'), onPress: open('https://www.instagram.com/indi_jaswal_official/?hl=en') },
-  { label: 'TikTok', icon: require('@/assets/images/tiktok.png'), onPress: open('https://www.tiktok.com/@indioye') },
+  { label: 'TikTok', icon: require('@/assets/images/tiktok.png'), onPress: open('https://www.tiktok.com/@inderjit2884') },
   { label: 'YouTube', icon: require('@/assets/images/youtube.png'), onPress: open('https://www.youtube.com/c/IndiJaswal') },
 ];
 
